@@ -49,6 +49,8 @@ mise run codegen      # backend models -> openapi.json -> frontend types
 
 CI (`.github/workflows/`) runs check, codegen:check, test, both E2E suites, the speed budgets, a Trivy scan of the backend image, and the Pages deploy (a preview on every PR). It fails on unformatted code, so run `mise run format` before pushing. Raise a speed budget (`apps/e2e/speed/main-page.spec.ts`) only with the reason in the pull request that raises it.
 
+The deploy signs each backend image built on main, and the homelab runs any image so signed without asking. So changes to `apps/backend/` and `.github/` need Colin's review (`.github/CODEOWNERS`).
+
 ## How data flows
 
 ```

@@ -1,0 +1,4 @@
+# Colin reviews what goes into the backend image and how it is built: the homelab runs that image
+# once its signed build record checks out, with no other review.
+/apps/backend/ @ColinCee
+/.github/ @ColinCee
