@@ -1,28 +1,23 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "docker:enableMajor", "helpers:pinGitHubActionDigests"],
-  "automerge": true,
-  "automergeType": "pr",
-  "platformAutomerge": false,
-  "minimumReleaseAge": "3 days",
-  "vulnerabilityAlerts": {
-    "minimumReleaseAge": "0 days",
-    "schedule": ["at any time"]
-  },
+  "extends": ["github>ColinCee/renovate-config", "docker:enableMajor"],
   "packageRules": [
     {
       "matchCategories": ["docker"],
       "pinDigests": true
     },
     {
-      "matchUpdateTypes": ["major"],
-      "automerge": false
-    },
-    {
       "description": "One weekly PR for all non-major updates. main must be up to date to merge, so separate PRs made each other rebase and re-run CI one by one.",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "groupName": "non-major dependencies",
       "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "The homelab runs the backend image once it is signed, so the backend and the workflows that build it need Colin's review (.github/CODEOWNERS). Kept out of the frontend's PRs so those still auto-merge.",
+      "matchFileNames": ["apps/backend/**", ".github/**"],
+      "groupName": "backend and CI",
+      "schedule": ["before 6am on monday"],
+      "automerge": false
     },
     {
       "description": "A new Python minor needs wheels for every backend dependency (3.15 broke watchfiles). Move Python by hand after checking them.",
