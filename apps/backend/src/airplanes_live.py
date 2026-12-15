@@ -28,7 +28,8 @@ ADSB_FALLBACK_URL = os.getenv(
 )
 # The primary failing this long in a row logs at error, not warning, so the
 # homelab's errors-logged alert sees a primary the fallback is quietly covering.
-PRIMARY_FAILING_ERROR_AFTER_S = 300
+# Shorter: adsb.fi's minutes-long timeouts, which it mends itself, page Colin.
+PRIMARY_FAILING_ERROR_AFTER_S = 3600
 
 for _name, _template in (
     ("ADSB_API_URL", ADSB_API_URL),

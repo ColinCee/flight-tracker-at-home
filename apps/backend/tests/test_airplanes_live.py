@@ -742,10 +742,11 @@ async def test_lasting_primary_failure_logs_error(monkeypatch, caplog):
         return [r.levelname for r in caplog.records if "Primary" in r.getMessage()]
 
     await fetch(httpx.ReadTimeout(""))
-    clock[0] += 299
-    await fetch(httpx.ReadTimeout(""))
-    assert levels() == ["WARNING", "WARNING"]
-    clock[0] += 1
+    for _ in range(59):  # a primary down under an hour is a blip it mends itself
+        clock[0] += 60
+        await fetch(httpx.ReadTimeout(""))
+    assert set(levels()) == {"WARNING"}
+    clock[0] += 60
     await fetch(httpx.ReadTimeout(""))
     assert levels()[-1] == "ERROR"
 
