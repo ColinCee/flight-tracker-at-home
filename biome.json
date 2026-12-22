@@ -10,7 +10,6 @@
       "**",
       "!**/*.md",
       "!**/*.{yml,yaml}",
-      "!bun.lock",
       "!apps/frontend/src/api/generated.ts",
       "!apps/frontend/openapi.json"
     ]

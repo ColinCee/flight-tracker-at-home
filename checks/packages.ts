@@ -1,15 +1,15 @@
-// Fails when another package manager slips in: bun for JS, uv for Python.
+// Fails when another package manager slips in: pnpm for JS, uv for Python.
 // Lockfiles and manifests fail at any depth; commands are checked only in the
 // files that run them (tasks, manifests, CI, hooks, Dockerfiles), not in docs or code.
-// Run with `bun checks/packages.ts` (part of `mise run check`).
+// Run with `node checks/packages.ts` (part of `mise run check`).
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
 const forbiddenFiles: [RegExp, string][] = [
-  [/^package-lock\.json$|^npm-shrinkwrap\.json$/, 'npm lockfile: use `bun add`'],
-  [/^yarn\.lock$|^\.yarnrc(\.yml)?$/, 'yarn file: use `bun add`'],
-  [/^pnpm-lock\.yaml$|^pnpm-workspace\.yaml$/, 'pnpm file: use `bun add`'],
+  [/^package-lock\.json$|^npm-shrinkwrap\.json$/, 'npm lockfile: use `pnpm add`'],
+  [/^yarn\.lock$|^\.yarnrc(\.yml)?$/, 'yarn file: use `pnpm add`'],
+  [/^bun\.lockb?$|^bunfig\.toml$/, 'bun file: use `pnpm add`'],
   [
     /^requirements.*\.txt$|^Pipfile(\.lock)?$|^poetry\.lock$/,
     'pip/pipenv/poetry file: use `uv add`',
@@ -21,7 +21,7 @@ const commandFile =
   /(^|\/)(\.mise\.toml|package\.json|Dockerfile)$|^\.github\/workflows\/|^\.githooks\//;
 const forbiddenCommands: [RegExp, string][] = [
   // The tool as a command word: not part of a name like `npm-run-all` or `yarn.lock`.
-  [/(?<![\w@/.-])(npm|npx|yarn|pnpm)(?![\w.-])/, 'use bun / bunx'],
+  [/(?<![\w@/.-])(npm|npx|yarn|bun|bunx)(?![\w.-])/, 'use pnpm / pnpm exec'],
   // pip itself, but not `uv pip install`, which is uv.
   [/(?<!\buv\s+)\bpip3?\s+install\b|-m\s+pip\s+install\b/, 'use uv'],
 ];
@@ -71,9 +71,9 @@ if (import.meta.main) {
   }
 
   if (problems.length) {
-    console.error('Packages: bun for JS, uv for Python (AGENTS.md).\n');
+    console.error('Packages: pnpm for JS, uv for Python (AGENTS.md).\n');
     for (const p of problems) console.error(`  ${p}`);
     process.exit(1);
   }
-  console.log('Package managers OK: bun and uv only.');
+  console.log('Package managers OK: pnpm and uv only.');
 }

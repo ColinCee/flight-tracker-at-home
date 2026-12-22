@@ -21,7 +21,7 @@ export default defineConfig({
             reuseExistingServer: !process.env.CI,
           },
           {
-            command: 'bunx vite',
+            command: 'pnpm exec vite',
             cwd: '../frontend',
             port: 4200,
             reuseExistingServer: !process.env.CI,
