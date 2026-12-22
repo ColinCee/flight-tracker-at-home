@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# lint-staged calls bunx and uvx directly, so mise is optional here.
+# pnpm and uvx are called directly, so mise is optional here.
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate bash)"
 fi
-bunx lint-staged
+pnpm exec lint-staged

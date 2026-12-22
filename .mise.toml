@@ -1,6 +1,6 @@
 [tools]
-bun = "1.4.5"
 node = "26"
+pnpm = "12.30.1"
 python = "3.14"
 uv = "latest"
 
@@ -16,7 +16,7 @@ VIRTUAL_ENV = "{{config_root}}/apps/backend/.venv"
 [tasks.setup]
 description = "Install all dependencies (JS + Python) and git hooks"
 run = [
-  'bun install{% if get_env(name="CI", default="") %} --frozen-lockfile{% endif %}',
+  "pnpm install",
   "cd apps/backend && uv sync",
   "git config core.hooksPath .githooks",
 ]
@@ -28,7 +28,7 @@ depends = ["dev:frontend", "dev:backend"]
 [tasks."dev:frontend"]
 description = "Run the Vite dev server on port 4200"
 dir = "apps/frontend"
-run = "bunx vite"
+run = "pnpm exec vite"
 
 [tasks."dev:backend"]
 description = "Run the API with auto-reload on port 8000"
@@ -37,7 +37,7 @@ run = "uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000 --log-con
 
 [tasks."setup:frontend"]
 description = "Install frontend dependencies only"
-run = "bun install"
+run = "pnpm install"
 
 [tasks."setup:backend"]
 description = "Install backend dependencies only"
@@ -48,8 +48,8 @@ description = "Format all code (ruff + biome)"
 run = [
   "uvx ruff format apps/backend/",
   "uvx ruff check --fix apps/backend/ || exit 0",
-  "bunx biome format --write .",
-  "bunx biome lint --fix . || exit 0",
+  "pnpm exec biome format --write .",
+  "pnpm exec biome lint --fix . || exit 0",
 ]
 
 [tasks.check]
@@ -57,56 +57,56 @@ description = "Lint, format, type check, and the repo checks in checks/ (no modi
 run = [
   "uvx ruff check apps/backend/",
   "uvx ruff format --check apps/backend/",
-  "bunx biome check .",
+  "pnpm exec biome check .",
   "cd apps/backend && uv run ty check",
-  "bunx tsc --build",
-  "bun checks/packages.ts",
-  "bun checks/look.ts",
-  "bun checks/folders.ts",
+  "pnpm exec tsc --build",
+  "node checks/packages.ts",
+  "node checks/look.ts",
+  "node checks/folders.ts",
 ]
 
 [tasks.test]
 description = "Run all tests"
 run = [
   "cd apps/backend && uv run pytest",
-  "bunx vitest run",
+  "pnpm exec vitest run",
 ]
 
 [tasks.typecheck]
 description = "Type check all code (subset of check)"
 run = [
   "cd apps/backend && uv run ty check",
-  "bunx tsc --build",
+  "pnpm exec tsc --build",
 ]
 
 [tasks."test:e2e"]
 description = "Run Playwright end-to-end tests"
-run = "cd apps/e2e && bunx playwright test"
+run = "cd apps/e2e && pnpm exec playwright test"
 
 [tasks."test:e2e:ui"]
 description = "Run Playwright tests with interactive UI"
-run = "cd apps/e2e && bunx playwright test --ui"
+run = "cd apps/e2e && pnpm exec playwright test --ui"
 
 [tasks."test:e2e:prod"]
 description = "Smoke-test a production build (vite build + preview) in Playwright"
-run = "cd apps/e2e && bunx playwright test --config smoke/playwright.config.ts"
+run = "cd apps/e2e && pnpm exec playwright test --config smoke/playwright.config.ts"
 
 [tasks."test:speed"]
 description = "Check the main page's speed budgets on a production build in Playwright"
-run = "cd apps/e2e && bunx playwright test --config speed/playwright.config.ts"
+run = "cd apps/e2e && pnpm exec playwright test --config speed/playwright.config.ts"
 
 [tasks.codegen]
 description = "Regenerate frontend API types from backend schema"
 run = [
   "cd apps/backend && uv run python export_openapi.py",
-  "bunx orval --config orval.config.ts",
+  "pnpm exec orval --config orval.config.ts",
 ]
 
 [tasks."codegen:check"]
 description = "Check generated frontend types are in sync with backend schema"
 run = [
   "cd apps/backend && uv run python export_openapi.py",
-  "bunx orval --config orval.config.ts",
+  "pnpm exec orval --config orval.config.ts",
   "git diff --exit-code --stat apps/frontend/openapi.json apps/frontend/src/api/generated.ts || (echo Generated API types are out of sync, run: mise run codegen && exit 1)",
 ]
 
@@ -114,7 +114,7 @@ run = [
 description = "Run everything CI runs, one step after another"
 run = [
   "mise run setup",
-  "bunx playwright install chromium",
+  "pnpm exec playwright install chromium",
   "mise run check",
   "mise run codegen:check",
   "mise run test",
@@ -127,6 +127,6 @@ run = [
 description = "Build and deploy frontend to Cloudflare Pages"
 dir = "apps/frontend"
 run = [
-  "bunx vite build",
-  "bunx wrangler pages deploy dist --project-name=flight-tracker-at-home",
+  "pnpm exec vite build",
+  "pnpm exec wrangler pages deploy dist --project-name=flight-tracker-at-home",
 ]

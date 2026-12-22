@@ -4,10 +4,6 @@
   "license": "MIT",
   "scripts": {},
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "dependencies": {
     "@deck.gl/core": "^9.2.11",
     "@deck.gl/geo-layers": "^9.2.11",
@@ -45,7 +41,7 @@
       "uvx ruff check --fix"
     ],
     "*.{ts,tsx,js,jsx,json,css}": [
-      "bunx biome check --write --no-errors-on-unmatched"
+      "biome check --write --no-errors-on-unmatched"
     ]
   }
 }

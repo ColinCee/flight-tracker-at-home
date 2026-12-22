@@ -1,6 +1,6 @@
 // Fails on a folder with a catch-all name: folders are named for their job, so
 // a reader knows what goes in one and it doesn't fill with anything.
-// Run with `bun checks/folders.ts` (part of `mise run check`).
+// Run with `node checks/folders.ts` (part of `mise run check`).
 import { execFileSync } from 'node:child_process';
 
 const catchAll = new Set(['scripts', 'utils', 'lib', 'common', 'helpers', 'misc', 'shared']);

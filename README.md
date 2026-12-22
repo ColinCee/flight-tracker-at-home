@@ -29,13 +29,13 @@ Real-time aviation dashboard showing aircraft around the London airspace with Lo
 | Backend | Python 3.14, FastAPI |
 | Data | [adsb.fi](https://adsb.fi/) open data, with [adsb.lol](https://adsb.lol/) (ODbL) as backup |
 | E2E Tests | Playwright |
-| Monorepo | Bun workspaces + mise tasks |
+| Monorepo | pnpm workspaces + mise tasks |
 | Deploy (FE) | Cloudflare Pages |
 | Deploy (BE) | Docker image on the homelab + Cloudflare Tunnel |
 
 ## Run locally
 
-Requires [mise](https://mise.jdx.dev), which manages all tool versions (Bun, Node, Python, uv).
+Requires [mise](https://mise.jdx.dev), which manages all tool versions (pnpm, Node, Python, uv).
 
 ```sh
 mise install        # install runtimes
