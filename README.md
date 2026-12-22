@@ -53,7 +53,7 @@ adsb.fi / adsb.lol API → Backend (FastAPI + 10s cache) → Frontend (React + D
 
 The backend fetches aircraft positions from adsb.fi, falling back to adsb.lol (either can be any ADSBx v2 endpoint: `ADSB_API_URL`, `ADSB_FALLBACK_URL`), marks aircraft approaching the five London airports, and caches results with a 10-second TTL. The frontend polls the backend and renders aircraft on a map with real-time KPIs.
 
-Architecture, configuration and conventions for contributors (and coding agents) are in [AGENTS.md](./AGENTS.md).
+Architecture and configuration are in [docs/architecture.md](./docs/architecture.md), conventions for contributors (and coding agents) in [AGENTS.md](./AGENTS.md).
 
 ## Deployment
 
