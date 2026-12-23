@@ -14,11 +14,26 @@
       "schedule": ["before 6am on monday"]
     },
     {
-      "description": "The homelab runs the backend image once it is signed, so the backend and the workflows that build it need Colin's review (.github/CODEOWNERS). Kept out of the frontend's PRs so those still auto-merge.",
+      "description": "The homelab runs the backend image once it is signed, so the backend and the workflows that build it need Colin's review (.github/CODEOWNERS). Kept out of the frontend's PRs so those merge without him. GitHub refuses the merge until he approves, then Renovate merges.",
       "matchFileNames": ["apps/backend/**", ".github/**"],
       "groupName": "backend and CI",
-      "schedule": ["before 6am on monday"],
-      "automerge": false
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "The browser tests' image must match the package (ci.yml), so they move in one PR, which needs Colin's approval. The image's registry gives no release time, so only the package waits.",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "groupName": "Playwright",
+      "minimumGroupSize": 2
+    },
+    {
+      "matchPackageNames": ["mcr.microsoft.com/playwright"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "A new version changes the generated client, which Renovate cannot regenerate, so alone it holds back nothing else. Run mise run codegen on its branch.",
+      "matchPackageNames": ["orval"],
+      "groupName": null
     },
     {
       "description": "A new Python minor needs wheels for every backend dependency (3.15 broke watchfiles). Move Python by hand after checking them.",
