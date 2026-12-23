@@ -28,7 +28,7 @@
     "jiti": "^2.6.1",
     "jsdom": "^30.0.0",
     "lint-staged": "^17.0.0",
-    "orval": "^8.6.2",
+    "orval": "^8.22.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^7.0.2",
     "vite": "^8.0.0",
