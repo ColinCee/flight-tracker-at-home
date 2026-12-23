@@ -30,7 +30,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
-      command: `pnpm exec vite build && pnpm exec vite preview --port ${PREVIEW_PORT} --strictPort`,
+      command: `pnpm exec vite build && pnpm exec vite preview --port ${PREVIEW_PORT} --strictPort --bypass-lock`,
       cwd: '../../frontend',
       env: { ...process.env, VITE_API_BASE_URL: `http://localhost:${API_PORT}` },
       port: PREVIEW_PORT,
