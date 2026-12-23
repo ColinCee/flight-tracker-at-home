@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
 // Speed budgets run against a production build (vite build + vite preview) with
-// the mock-data backend, like smoke/, on their own ports so both can run at once.
+// the mock-data backend, like smoke/, on their own ports so both can run at once
+// (--bypass-lock: Vite otherwise allows one preview server per project).
 const API_PORT = 8004;
 const PREVIEW_PORT = 4304;
 
@@ -30,7 +31,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
-      command: `pnpm exec vite build && pnpm exec vite preview --port ${PREVIEW_PORT} --strictPort`,
+      command: `pnpm exec vite build && pnpm exec vite preview --port ${PREVIEW_PORT} --strictPort --bypass-lock`,
       cwd: '../../frontend',
       env: { ...process.env, VITE_API_BASE_URL: `http://localhost:${API_PORT}` },
       port: PREVIEW_PORT,
