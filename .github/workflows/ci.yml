@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     # Chromium and its system libraries come in the image, so no run waits on Ubuntu's package mirror
     # (2 min for 32 MB at its slowest). The tag must match @playwright/test in package.json.
-    container: mcr.microsoft.com/playwright:v1.64.1-noble
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The container's user does not own the checkout, so git refuses it until told it is safe.
